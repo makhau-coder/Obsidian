@@ -5,16 +5,13 @@ import FormField from "../forms/FormField.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { login } from "../../api/auth.api.js";
 
-// Decode JWT to get role for redirect
-function decodeToken(token) {
-    try {
-        return JSON.parse(atob(token.split(".")[1]));
-    } catch {
-        return null;
-    }
-}
+const ROLE_REDIRECTS = {
+  admin:    "/admin/dashboard",
+  merchant: "/merchant/dashboard",
+  customer: "/customer/home",
+};
 
-export default function LoginForm() {
+export default function LoginForm({ role = "customer" }) {
     const { saveToken } = useAuth();
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
@@ -24,11 +21,7 @@ export default function LoginForm() {
         mutationFn: () => login({ user_email: email, user_password: password }),
         onSuccess: (data) => {
             saveToken(data.accessToken);
-            const decoded = decodeToken(data.accessToken);
-            const role = decoded?.user_role?.toLowerCase();
-            if (role === "admin")    navigate("/admin/dashboard");
-            else if (role === "merchant") navigate("/merchant/dashboard");
-            else navigate("/customer/home");
+            navigate(ROLE_REDIRECTS[role] || "/customer/home");
         }
     });
 

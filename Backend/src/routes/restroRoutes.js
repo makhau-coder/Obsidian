@@ -10,6 +10,7 @@ restroRouter.get('/', (req, res) => {
 })
 
 // Restaurant Routes
+restroRouter.get('/getMyRestro', authMiddleware.authMiddleware, restroController.getMyRestroController)
 restroRouter.post('/createRestro', authMiddleware.authMiddleware, restroController.createRestroController)
 restroRouter.put('/editRestro/:restro_id', authMiddleware.authMiddleware, restroController.editRestroController)
 restroRouter.get('/getRestro/:restro_id', authMiddleware.authMiddleware, restroController.getRestroController)

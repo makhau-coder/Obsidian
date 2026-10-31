@@ -61,3 +61,4 @@ pgadmin-data/
 *.zip
 .cache/
 tmp/
+Progress.md

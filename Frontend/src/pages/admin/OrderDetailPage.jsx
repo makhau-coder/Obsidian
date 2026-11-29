@@ -9,7 +9,7 @@ import ConfirmDialog from "../../components/common/ConfirmDialog.jsx";
 import Loader from "../../components/common/Loader.jsx";
 import ServerErrorPage from "../ServerErrorPage.jsx";
 import { getOrderById, getAllOrderedItems, editOrder, deleteOrder } from "../../api/admin.api.js";
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 
 export default function OrderDetailPage() {
   const { orderId } = useParams();

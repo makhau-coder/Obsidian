@@ -9,7 +9,7 @@ import ServerErrorPage from "../ServerErrorPage.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { getOrdersByRestroId, getTotalOrderAmountByRestroId } from "../../api/order.api.js";
 import { getMenuItemsByRestro } from "../../api/restro.api.js";
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 
 export default function DashboardPage() {
   const { currentUser } = useAuth();

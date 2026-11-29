@@ -9,7 +9,7 @@ import StatusBadge from "../../components/common/StatusBadge.jsx";
 import Loader from "../../components/common/Loader.jsx";
 import ServerErrorPage from "../ServerErrorPage.jsx";
 import { getRestroById, getUserById, getMenuItemsByRestro } from "../../api/admin.api.js";
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 
 
 export default function RestroDetailPage() {

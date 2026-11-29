@@ -1,8 +1,7 @@
 const restroModel = require('../models/restroModels');
 const userService = require('../services/userService');
-const miscellaneousFunctions = require('../services/functions')
+const miscellaneousFunctions = require('../services/functions');
 const regex = require('../models/regularExpressions');
-
 
 // ==========================================
 // RESTAURANT SERVICES
@@ -22,7 +21,7 @@ const createRestroService = async (data) => {
             console.log('Validation Error: Invalid pincode');
             throw new Error('Invalid pincode');
         }
-        
+
         const userData = {
             user_firstname: data.user_firstname,
             user_lastname: data.user_lastname,
@@ -31,20 +30,20 @@ const createRestroService = async (data) => {
             user_email: data.restro_email,
             user_phone: data.restro_phone,
             user_password: data.restro_password
-        }
+        };
 
         const userResult = await userService.createUserService(userData);
 
         const restroData = {
             restro_id: restro_id,
             restro_name: data.restro_name,
-            restro_owner_id: userResult.user_id, 
+            restro_owner_id: userResult.user_id,
             restro_location: data.restro_location,
             restro_pincode: data.restro_pincode
-        }
+        };
 
         const result = await restroModel.createRestro(restroData);
-        return result; 
+        return result;
     } catch (error) {
         console.log('Error creating restro in service:', error);
         throw error;
@@ -81,6 +80,21 @@ const getRestroService = async (restroParams) => {
         return restro;
     } catch (error) {
         console.log('Error retrieving restro in service:', error);
+        throw error;
+    }
+}
+
+const getRestroByOwnerService = async (user_id) => {
+    try {
+        if (!user_id) {
+            console.log('Validation Error: User ID is missing');
+            throw new Error('User ID is missing');
+        }
+
+        const restro = await restroModel.getRestroByOwner(user_id);
+        return restro;
+    } catch (error) {
+        console.log('Error retrieving restro by owner in service:', error);
         throw error;
     }
 }
@@ -196,6 +210,7 @@ module.exports = {
     createRestroService,
     editRestroService,
     getRestroService,
+    getRestroByOwnerService,
     getAllRestrosService,
     deleteRestroService,
     createMenuItemService,

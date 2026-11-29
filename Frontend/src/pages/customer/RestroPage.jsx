@@ -4,7 +4,7 @@ import MenuItemCard from "../../components/cards/MenuItemCard.jsx";
 import BackLink from "../../components/common/BackLink.jsx";
 import Loader from "../../components/common/Loader.jsx";
 import ServerErrorPage from "../ServerErrorPage.jsx";
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 import { getRestroById, getMenuItemsByRestro } from "../../api/customer.api.js";
 
 export default function RestroPage() {

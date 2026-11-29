@@ -37,6 +37,23 @@ export const editRestro = async (restroId, data) => {
     }
 }
 
+export const getMyRestro = async () => {
+    try {
+        const response = await api.get('/restro/getMyRestro');
+        return response.data;
+    }
+    catch(error) {
+        if(error.response) {
+            console.log(error.response);
+            throw new Error(error.response.data.message);
+        }
+        else {
+            console.log(error.message);
+            throw new Error('Error in fetching my restro');
+        }
+    }
+}
+
 export const getRestroById = async (restroId) => {
     try {
         const response = await api.get(`/restro/getRestro/${restroId}`);
@@ -92,6 +109,23 @@ export const deleteRestro = async (restroId) => {
 }
 
 // MENU ITEM API
+export const getMyMenuItems = async () => {
+    try {
+        const response = await api.get('/restro/getMyMenuItems');
+        return response.data;
+    }
+    catch(error) {
+        if(error.response) {
+            console.log(error.response);
+            throw new Error(error.response.data.message);
+        }
+        else {
+            console.log(error.message);
+            throw new Error('Error in fetching my menu items');
+        }
+    }
+}
+
 export const createMenuItem = async (menuItemData) => {
     try {
         const response = await api.post('/restro/createMenuItem', menuItemData);

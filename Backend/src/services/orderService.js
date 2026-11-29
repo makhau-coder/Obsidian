@@ -2,17 +2,27 @@ const orderModel = require('../models/orderModels');
 const orderedItemsModel = require('../models/orderedItemsModels');
 const miscellaneousFunctions = require('../services/functions');
 
-const createOrderService = async (orderData) => {
+const createOrderService = async (orderData, idempotencyKey) => {
     try {
+        // If a key is provided, check if this request was already processed
+        if (idempotencyKey) {
+            const existingOrder = await orderModel.getOrderByIdempotencyKey(idempotencyKey);
+            if (existingOrder) {
+                console.log(`Duplicate request detected for idempotency key: ${idempotencyKey}`);
+                return { order: existingOrder, isDuplicate: true };
+            }
+        }
+
         const order_id = miscellaneousFunctions.generateUniqueId('ORDER');
         orderData.order_id = order_id;
+        orderData.idempotency_key = idempotencyKey || null;
 
         if (orderData.order_status) {
             orderData.order_status = orderData.order_status.trim().toUpperCase();
         }
 
         const result = await orderModel.createOrder(orderData);
-        return result; 
+        return { order: result, isDuplicate: false };
     } catch (error) {
         console.log('Error creating order in service:', error);
         throw error;

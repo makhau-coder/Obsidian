@@ -5,7 +5,7 @@ import Loader from "../../components/common/Loader.jsx";
 import ServerErrorPage from "../ServerErrorPage.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { getTableCounts, getTotalOrderAmount, getAllOrders } from "../../api/admin.api.js";
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 
 // ── Dashboard page ────────────────────────────────────────────────────────────
 

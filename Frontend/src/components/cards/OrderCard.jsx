@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import StatusBadge from "../common/StatusBadge.jsx";
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 
 export default function OrderCard({ order, to, secondary }) {
     // API already joins restro_name on getAllOrders / getOrdersByUserId responses.

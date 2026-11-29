@@ -1,5 +1,5 @@
 import StatusBadge from "../common/StatusBadge.jsx";
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 
 
 export default function MenuItemCard({ item, actions }) {

@@ -7,7 +7,7 @@ import PaymentPanel from "../../components/common/PaymentPanel.jsx";
 import OrderedItemRow from "../../components/cards/OrderedItemRow.jsx";
 import Loader from "../../components/common/Loader.jsx";
 import ServerErrorPage from "../ServerErrorPage.jsx";
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 import { getOrderById, getAllOrderedItems } from "../../api/customer.api.js";
 
 export default function OrderDetailPage() {

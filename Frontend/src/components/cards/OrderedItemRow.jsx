@@ -1,4 +1,4 @@
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 
 
 export default function OrderedItemRow({ row }) {

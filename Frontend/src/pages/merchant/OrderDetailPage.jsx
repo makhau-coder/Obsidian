@@ -6,7 +6,7 @@ import StatusBadge from "../../components/common/StatusBadge.jsx";
 import OrderForm from "../../components/forms/OrderForm.jsx";
 import Loader from "../../components/common/Loader.jsx";
 import ServerErrorPage from "../ServerErrorPage.jsx";
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 import { getOrderById, getAllOrderedItems, editOrder } from "../../api/order.api.js";
 
 export default function OrderDetailPage() {

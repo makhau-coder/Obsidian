@@ -21,6 +21,7 @@ restroRouter.delete('/deleteRestro/:restro_id', authMiddleware.authMiddleware, r
 restroRouter.post('/createMenuItem', authMiddleware.authMiddleware, restroController.createMenuItemController)
 restroRouter.put('/editMenuItem/:item_id', authMiddleware.authMiddleware, restroController.editMenuItemController)
 restroRouter.get('/getMenuItem/:item_id', authMiddleware.authMiddleware, restroController.getMenuItemController)
+restroRouter.get('/getMyMenuItems', authMiddleware.authMiddleware, restroController.getMyMenuItemsController)
 restroRouter.get('/getAllMenuItems/:restro_id', authMiddleware.authMiddleware, restroController.getAllMenuItemsController)
 restroRouter.delete('/deleteMenuItem/:item_id', authMiddleware.authMiddleware, restroController.deleteMenuItemController)
 

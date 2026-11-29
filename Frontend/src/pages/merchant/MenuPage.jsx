@@ -6,12 +6,10 @@ import Modal from "../../components/common/Modal.jsx";
 import MenuItemForm from "../../components/forms/MenuItemForm.jsx";
 import Loader from "../../components/common/Loader.jsx";
 import ServerErrorPage from "../ServerErrorPage.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
-import { getMenuItemsByRestro, createMenuItem, editMenuItem, deleteMenuItem } from "../../api/restro.api.js";
+import { getMyMenuItems, createMenuItem, editMenuItem, deleteMenuItem } from "../../api/restro.api.js";
 
 const FORM_ID = "menu-item-form";
 
-// Read values out of the named form
 function readForm(formId) {
   const form = document.getElementById(formId);
   if (!form) return {};
@@ -25,38 +23,30 @@ function readForm(formId) {
 }
 
 export default function MenuPage() {
-  const { currentUser } = useAuth();
-  const restroId = currentUser?.restro_id;
   const queryClient = useQueryClient();
+  const [addOpen, setAddOpen]   = useState(false);
+  const [editItem, setEditItem] = useState(null);
 
-  const [addOpen, setAddOpen]     = useState(false);
-  const [editItem, setEditItem]   = useState(null); // holds the item being edited
-
-  // ── Fetch menu ──────────────────────────────────────────────────────────────
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["merchantMenu", restroId],
-    queryFn:  () => getMenuItemsByRestro(restroId),
-    enabled:  !!restroId,
+    queryKey: ["merchantMenu"],
+    queryFn:  getMyMenuItems,
     retry:    false,
   });
 
-  const invalidate = () => queryClient.invalidateQueries(["merchantMenu", restroId]);
+  const invalidate = () => queryClient.invalidateQueries(["merchantMenu"]);
 
-  // ── Add ──────────────────────────────────────────────────────────────────────
   const addMutation = useMutation({
-    mutationFn: (data) => createMenuItem({ ...data, restro_id: restroId }),
+    mutationFn: (data) => createMenuItem(data),
     onSuccess:  () => { invalidate(); setAddOpen(false); },
     retry:      false,
   });
 
-  // ── Edit ─────────────────────────────────────────────────────────────────────
   const editMutation = useMutation({
     mutationFn: (data) => editMenuItem(editItem.item_id, data),
     onSuccess:  () => { invalidate(); setEditItem(null); },
     retry:      false,
   });
 
-  // ── Delete ───────────────────────────────────────────────────────────────────
   const deleteMutation = useMutation({
     mutationFn: (itemId) => deleteMenuItem(itemId),
     onSuccess:  invalidate,
@@ -87,10 +77,7 @@ export default function MenuPage() {
             item={item}
             actions={
               <>
-                <button
-                  className="btn btn-ghost"
-                  onClick={() => setEditItem(item)}
-                >
+                <button className="btn btn-ghost" onClick={() => setEditItem(item)}>
                   Edit
                 </button>
                 <button
@@ -106,7 +93,6 @@ export default function MenuPage() {
         ))}
       </div>
 
-      {/* ── Add Modal ── */}
       <Modal
         title="Add menu item"
         confirmLabel="Save item"
@@ -118,7 +104,6 @@ export default function MenuPage() {
         {addOpen && <MenuItemForm formId={FORM_ID} />}
       </Modal>
 
-      {/* ── Edit Modal ── */}
       <Modal
         title="Edit menu item"
         confirmLabel="Save changes"

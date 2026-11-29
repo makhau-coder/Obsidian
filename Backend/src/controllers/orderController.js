@@ -1,9 +1,14 @@
 const orderService = require('../services/orderService');
 
-const createOrderController = async (req, res) => {
+const createOrderController = async (req, res, next) => {
     try {
-        const order = await orderService.createOrderService(req.body);
-        res.status(201).json({ success: true, message: `Order ${order.order_id} created successfully`, order:order });
+        const idempotencyKey = req.headers['idempotency-key'] || null;
+        const { order, isDuplicate } = await orderService.createOrderService(req.body, idempotencyKey);
+        res.status(isDuplicate ? 200 : 201).json({
+            success: true,
+            message: isDuplicate ? `Duplicate request — returning existing order ${order.order_id}` : `Order ${order.order_id} created successfully`,
+            order: order
+        });
     }
     catch (error) {
         console.error('Error creating order in controller:', error);

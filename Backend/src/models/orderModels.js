@@ -2,12 +2,24 @@ const db = require('../config/db');
 
 const createOrder = async (orderData) => {
     try {
-        const query = 'INSERT INTO orders (order_id, user_id, restro_id, total_amount, order_status, created_at) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *';
-        const result = await db.one(query, [orderData.order_id, orderData.user_id, orderData.restro_id, orderData.total_amount, orderData.order_status || 'PLACED', new Date()]);
+        const query = 'INSERT INTO orders (order_id, user_id, restro_id, total_amount, order_status, idempotency_key, created_at) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *';
+        const result = await db.one(query, [orderData.order_id, orderData.user_id, orderData.restro_id, orderData.total_amount, orderData.order_status || 'PLACED', orderData.idempotency_key || null, new Date()]);
         return result;
     }
     catch (error) {
         console.log('Error creating order in model:', error);
+        throw error;
+    }
+}
+
+const getOrderByIdempotencyKey = async (idempotencyKey) => {
+    try {
+        const query = `SELECT * FROM orders WHERE idempotency_key=$1`;
+        const result = await db.oneOrNone(query, [idempotencyKey]);
+        return result;
+    }
+    catch (error) {
+        console.log('Error finding order by idempotency key in model:', error);
         throw error;
     }
 }
@@ -125,5 +137,6 @@ module.exports = {
     getTotalOrderAmountByUserId,
     getTotalOrderAmountByRestroId,
     getOrdersByUserId,
-    getOrdersByRestroId
+    getOrdersByRestroId,
+    getOrderByIdempotencyKey
 };

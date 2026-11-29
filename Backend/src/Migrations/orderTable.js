@@ -10,6 +10,7 @@ async function createTable() {
             restro_id VARCHAR(255) NOT NULL,
             order_status VARCHAR(30) DEFAULT 'PLACED',
             total_amount DECIMAL(10,2) NOT NULL,
+            idempotency_key VARCHAR(100) UNIQUE,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
             CONSTRAINT fk_order_user
@@ -19,7 +20,7 @@ async function createTable() {
 
             CONSTRAINT fk_order_restro
                 FOREIGN KEY (restro_id)
-                REFERENCES restros(restro_id) -- FIXED: Pointed to correct restros table
+                REFERENCES restros(restro_id)
                 ON DELETE CASCADE
         );`;
         await db.none(query)

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import StatusBadge from "./StatusBadge.jsx";
-import { money } from "../../utils.js";
+import { money } from "../../utils/utils.js";
 
 const METHODS = [
   { id: "CARD",   label: "💳 Card" },

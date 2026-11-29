@@ -1,9 +1,15 @@
 import {api} from "./axios.js";
 
 // ORDER API
-export const createOrder = async (orderData) => {
+export const createOrder = async (orderData, idempotencyKey) => {
     try {
-        const response = await api.post('/order/createOrder', orderData);
+        const config = {};
+        if(idempotencyKey) {
+            config.headers = {
+                "Idempotency-Key": idempotencyKey
+            };
+        }
+        const response = await api.post('/order/createOrder', orderData, config);
         return response.data;
     }
     catch(error) {

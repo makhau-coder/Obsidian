@@ -40,14 +40,14 @@ const getRestro = async (restroParams) => {
     }
 }
 
-const getMyRestro = async (userId) => {
+const getRestroByOwner = async (user_id) => {
     try {
-        const query = `SELECT restros.*, users.user_firstname AS owner_firstname, users.user_lastname AS owner_lastname FROM restros JOIN users ON restros.restro_owner_id = users.user_id WHERE restro_owner_id=$1`;
-        const result = await db.oneOrNone(query, [userId]);
+        const query = `SELECT * FROM restros WHERE restro_owner_id = $1`;
+        const result = await db.oneOrNone(query, [user_id]);
         return result;
     }
     catch (error) {
-        console.log('Error finding my restro in model:', error);
+        console.log('Error finding restro by owner in model:', error);
         throw error;
     }
 }
@@ -144,7 +144,7 @@ module.exports = {
     createRestro,
     editRestro,
     getRestro,
-    getMyRestro,
+    getRestroByOwner,
     getAllRestros,
     deleteRestro,
     createMenuItem,
